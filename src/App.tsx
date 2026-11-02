@@ -1,12 +1,22 @@
-function App() {
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { TramiteProvider } from './context/TramiteContext'
+import { Dashboard } from './views/Dashboard'
+import { NuevoTramite } from './views/NuevoTramite'
+import { DetalleTramite } from './views/DetalleTramite'
+
+export default function App() {
   return (
-    <main className="min-h-screen bg-slate-50 p-8">
-      <h1 className="text-2xl font-semibold text-slate-900">Tramitero</h1>
-      <p className="mt-2 text-slate-600">
-        Andamio listo. Abrí Kiro y ejecutá el spec desde PROMPTS.md.
-      </p>
-    </main>
+    <TramiteProvider>
+      <BrowserRouter>
+        <div className="min-h-screen bg-slate-50">
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/nuevo" element={<NuevoTramite />} />
+            <Route path="/tramite/:id" element={<DetalleTramite />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </div>
+      </BrowserRouter>
+    </TramiteProvider>
   )
 }
-
-export default App
